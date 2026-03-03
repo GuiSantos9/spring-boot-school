@@ -30,4 +30,18 @@ public class EstudanteService {
         estudanteRepository.deleteById(id);
     }
 
+    //metodo para buscar estudantes pelo id
+    public EstudanteModel buscarEstudante(Long id){
+        return estudanteRepository.findById(id).get();
+    }
+
+    //metodo para atualizar estudantes
+    public EstudanteModel atualizarEstudante(Long id, EstudanteModel estudanteModel){
+
+        EstudanteModel newEstudanteModel = estudanteRepository.findById(id).get();
+        newEstudanteModel.setNome(estudanteModel.getNome());
+
+        return estudanteRepository.save(estudanteModel);
+    }
+
 }

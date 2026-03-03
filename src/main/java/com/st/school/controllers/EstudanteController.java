@@ -22,14 +22,28 @@ public class EstudanteController {
         return estudanteService.findAll();
     }
 
+    //cria dados
     @PostMapping
-    public EstudanteModel criarEstudante(@RequestBody EstudanteModel estudanteModel){
+    public EstudanteModel friar(@RequestBody EstudanteModel estudanteModel){
         return estudanteService.criarEstudante(estudanteModel);
     }
 
+    //deleta os dados
     @DeleteMapping("/{id}")
     public void deletarEstudante(@PathVariable Long id){
         estudanteService.deletarEstudante(id);
+    }
+
+    //busca os dados
+    @GetMapping("/{id}")
+    public EstudanteModel buscarPorid(@PathVariable Long id){
+        return estudanteService.buscarEstudante(id);
+    }
+
+    //atualiza os dados
+    @PutMapping("/{id}")
+    public EstudanteModel atualizarPorId(@PathVariable Long id, @RequestBody EstudanteModel estudanteModel){
+        return estudanteService.atualizarEstudante(id, estudanteModel);
     }
 
 }
