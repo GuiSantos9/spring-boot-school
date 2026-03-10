@@ -10,7 +10,6 @@ public class EstudanteModel {
 
     //Define uma chave primaria é obrigatoria a toda entidade
     @Id
-    //define como o id será gerado -> Auto Incrementado
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
